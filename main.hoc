@@ -1,0 +1,23 @@
+// Start the NEURON GUI
+load_file("nrngui.hoc")
+
+// Cell morphology
+load_file("cellspec_c62564.hoc")
+
+// Cell biophysics
+load_file("biophys.hoc")
+
+// Define some stimulation, eg in soma:
+
+// Attach to the middle of the soma
+objref stim
+soma stim = new IClamp(0.5)
+
+// Stimulation parameters
+stim.del = 100    // ms: start time
+stim.dur = 500    // ms: duration
+stim.amp = 0.05    // nA: current amplitude
+
+
+// Example session
+load_file("example_run.ses")
